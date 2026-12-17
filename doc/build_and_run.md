@@ -1,14 +1,15 @@
 # 1. Build
 ```
 which git-lfs 2>/dev/null ||  module load git-lfs
-GIT_LFS_SKIP_SMUDGE=1 git clone -b rrfs-mpas-jedi --recursive https://github.com/NOAA-EMC/rrfs-workflow
+GIT_LFS_SKIP_SMUDGE=1 git clone -b rrfs-mpas-jedi --recursive https://github.com/NOAA-EMC/rrfs-workflow -j 10
 cd rrfs-workflow/sorc
 ./build.all
 ```
 Notes:
 1. `git-lfs` is required for cloning RDASApp.
 2. `GIT_LFS_SKIP_SMUDGE=1` skips the JEDI ctest data, which rrfs-workflow does NOT need. This avoids checkout failures when JCSDA repositories exceed their LFS budget.
-3. If you only run cold start forecasts without data assimilation, run `./build.all noda`.
+3. `-j 10` speeds up the checkout of submodules by spreading the clone over 10 threads.
+4. If you only run cold start forecasts without data assimilation, run `./build.all noda`.
 
 # 2. Set up an experiment
 ```
